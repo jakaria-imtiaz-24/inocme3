@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>মাদ্রাসা টুপি — আল-নূর কালেকশন</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700;900&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --gold: #C8973A;
+  --gold-light: #F0C96B;
+  --green: #1A5C3A;
+  --green-light: #2E7D52;
+  --green-dark: #0F3D27;
+  --cream: #FAF6EE;
+  --white: #FFFFFF;
+  --text-dark: #1A1209;
+  --text-mid: #3D2B0F;
+  --text-light: #7A6040;
+  --border: rgba(200,151,58,0.25);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans Bengali',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;width:100%;}
+
+/* TOPBAR */
+.topbar{background:var(--green-dark);color:var(--gold-light);padding:7px 12px;font-size:11px;}
+.topbar-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;}
+.topbar span{white-space:nowrap;}
+.topbar i{margin-right:3px;}
+
+/* NAV */
+nav{background:var(--green);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:999;box-shadow:0 3px 14px rgba(0,0,0,0.3);}
+.nav-logo{font-family:'Noto Serif Bengali',serif;font-size:16px;font-weight:900;color:var(--gold-light);line-height:1.2;}
+.nav-logo small{color:rgba(255,255,255,0.65);font-size:9px;display:block;font-family:'Noto Sans Bengali',sans-serif;font-weight:400;}
+.nav-btn{background:var(--gold);color:var(--green-dark);padding:8px 13px;border-radius:30px;font-weight:700;font-size:12px;border:none;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+
+/* COUNTDOWN */
+.cdown{background:#c0392b;color:#fff;text-align:center;padding:8px 12px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
+.cdown-time{background:rgba(255,255,255,0.2);padding:2px 10px;border-radius:6px;font-size:15px;font-weight:800;font-family:monospace;letter-spacing:1px;}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--green-dark) 0%,var(--green) 60%,var(--green-light) 100%);padding:28px 16px 32px;position:relative;overflow:hidden;}
+.hero-pat{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(200,151,58,0.05) 0px,rgba(200,151,58,0.05) 2px,transparent 2px,transparent 26px);pointer-events:none;}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;max-width:640px;margin:0 auto;}
+.hero-circle{width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.07);border:2px solid rgba(200,151,58,0.4);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;}
+.hero-circle::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px dashed rgba(200,151,58,0.28);animation:spin 24s linear infinite;pointer-events:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-icon{font-size:64px;color:rgba(200,151,58,0.55);}
+.hero-badge{display:inline-block;background:rgba(200,151,58,0.18);border:1px solid var(--gold);color:var(--gold-light);font-size:11px;padding:4px 13px;border-radius:30px;margin-bottom:8px;}
+.hero-title{font-family:'Noto Serif Bengali',serif;font-size:26px;font-weight:900;color:#fff;line-height:1.25;margin-bottom:10px;}
+.hero-title em{font-style:normal;color:var(--gold-light);}
+.hero-sub{color:rgba(255,255,255,0.75);font-size:13px;line-height:1.75;margin-bottom:18px;}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--green-dark);font-weight:700;font-size:15px;padding:13px 28px;border-radius:50px;border:none;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;box-shadow:0 6px 24px rgba(200,151,58,0.4);width:100%;max-width:280px;}
+.hero-cta:active{opacity:0.88;}
+.hero-stats{display:flex;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,0.16);width:100%;max-width:320px;}
+.hstat{flex:1;padding:10px 6px;text-align:center;border-right:1px solid #eee;}
+.hstat:last-child{border-right:none;}
+.hstat .num{font-size:15px;font-weight:800;color:var(--green);}
+.hstat .lbl{font-size:9px;color:var(--text-light);margin-top:2px;}
+
+/* SECTIONS */
+.sec{padding:36px 16px;max-width:680px;margin:0 auto;}
+.sec-title{font-family:'Noto Serif Bengali',serif;font-size:21px;font-weight:800;color:var(--green-dark);text-align:center;margin-bottom:6px;}
+.sec-sub{text-align:center;color:var(--text-light);font-size:12px;margin-bottom:20px;line-height:1.65;}
+.gline{width:48px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin:7px auto 16px;border-radius:3px;}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;}
+.gallery-item{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;background:var(--green-dark);cursor:pointer;}
+.gallery-item:first-child{grid-column:span 2;aspect-ratio:2/1;}
+.gallery-item:active{transform:scale(0.97);}
+.g-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--green-dark),var(--green));color:rgba(200,151,58,0.45);gap:5px;}
+.g-ph i{font-size:28px;}
+.g-ph span{font-size:9px;color:rgba(200,151,58,0.5);letter-spacing:0.5px;}
+.g-ov{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(15,61,39,0.88),transparent);padding:8px 10px 6px;}
+.g-ov p{color:var(--gold-light);font-size:11px;font-weight:600;}
+
+/* SIZE & PRICE */
+.size-bg{background:var(--green-dark);padding:36px 16px;}
+.size-inner{max-width:680px;margin:0 auto;}
+.size-bg .sec-title{color:var(--gold-light);}
+.size-bg .sec-sub{color:rgba(255,255,255,0.5);}
+.size-bg .gline{background:linear-gradient(90deg,var(--gold-light),var(--gold));}
+.size-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px;}
+.sc{background:rgba(255,255,255,0.06);border:1px solid rgba(200,151,58,0.2);border-radius:12px;padding:14px 6px;text-align:center;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.sc:nth-child(4){grid-column:1;}
+.sc:nth-child(5){grid-column:2;}
+.sc:active,.sc.active{background:rgba(200,151,58,0.2);border-color:var(--gold);transform:scale(1.03);}
+.sc.pop::after{content:'🔥 জনপ্রিয়';position:absolute;top:5px;right:5px;background:var(--gold);color:var(--green-dark);font-size:7px;font-weight:800;padding:2px 5px;border-radius:5px;}
+.sc .sn{font-size:26px;font-weight:900;color:var(--gold-light);font-family:'Noto Serif Bengali',serif;line-height:1;margin-bottom:3px;}
+.sc .sl{font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:7px;}
+.sc .sp{font-size:17px;font-weight:700;color:#fff;}
+.sc .so{font-size:11px;color:rgba(255,255,255,0.3);text-decoration:line-through;}
+.price-note{text-align:center;color:rgba(255,255,255,0.5);font-size:11px;margin-top:10px;line-height:1.7;}
+.price-note strong{color:var(--gold-light);}
+
+/* FEATURES */
+.feat-wrap{background:#fff;padding:34px 16px;}
+.feat-inner{max-width:680px;margin:0 auto;}
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;}
+.fbox{border:1px solid var(--border);border-radius:13px;padding:16px 12px;text-align:center;}
+.ficon{width:44px;height:44px;background:linear-gradient(135deg,var(--green),var(--green-light));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:17px;color:var(--gold-light);}
+.ftitle{font-weight:700;font-size:12px;color:var(--green-dark);margin-bottom:4px;}
+.fdesc{font-size:11px;color:var(--text-light);line-height:1.6;}
+
+/* REVIEWS */
+.rev-bg{background:linear-gradient(135deg,#f7f2e8,#ede3cc);padding:36px 16px;}
+.rev-inner{max-width:680px;margin:0 auto;}
+.rev-grid{display:flex;flex-direction:column;gap:12px;}
+.rcard{background:#fff;border-radius:13px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,0.07);border-left:4px solid var(--gold);}
+.rstars{color:var(--gold);font-size:12px;margin-bottom:7px;}
+.rtext{font-size:12px;color:var(--text-mid);line-height:1.7;margin-bottom:10px;font-style:italic;}
+.rauthor{display:flex;align-items:center;gap:9px;}
+.ravatar{width:34px;height:34px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold-light);font-weight:700;font-size:12px;flex-shrink:0;}
+.rname{font-weight:700;font-size:12px;color:var(--green-dark);}
+.rloc{font-size:10px;color:var(--text-light);}
+
+/* ORDER */
+.order-sec{padding:32px 16px;background:var(--cream);}
+.order-inner{max-width:540px;margin:0 auto;}
+.ocard{background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(26,92,58,0.11);overflow:hidden;border:1px solid var(--border);}
+.ohdr{background:linear-gradient(135deg,var(--green-dark),var(--green));padding:20px 18px;position:relative;overflow:hidden;}
+.ohdr::after{content:'☪';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:54px;opacity:0.07;color:var(--gold);}
+.ohdr-title{font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:800;color:#fff;margin-bottom:2px;}
+.ohdr-sub{color:rgba(255,255,255,0.6);font-size:11px;}
+.obody{padding:18px 15px 22px;}
+.fg{margin-bottom:14px;}
+.fl{display:block;font-size:12px;font-weight:600;color:var(--green-dark);margin-bottom:5px;}
+.fl .req{color:#e74c3c;margin-left:2px;}
+.fi{width:100%;padding:11px 13px;border:1.5px solid #e0d4be;border-radius:9px;font-size:14px;font-family:'Noto Sans Bengali',sans-serif;color:var(--text-dark);background:#fcfaf6;outline:none;transition:border-color 0.2s;-webkit-appearance:none;}
+.fi:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(26,92,58,0.1);background:#fff;}
+
+/* DISTRICT */
+.sw{position:relative;}
+.sw .fi{padding-right:36px;}
+.si{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--text-light);font-size:12px;pointer-events:none;}
+.dlist{position:absolute;top:calc(100% + 3px);left:0;right:0;background:#fff;border:1.5px solid var(--green);border-radius:9px;max-height:180px;overflow-y:auto;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,0.12);display:none;-webkit-overflow-scrolling:touch;}
+.dlist.open{display:block;}
+.di{padding:10px 13px;font-size:13px;cursor:pointer;border-bottom:1px solid #f0ebe0;}
+.di:last-child{border-bottom:none;}
+.di:active{background:rgba(26,92,58,0.08);}
+
+/* SIZE OPTS */
+.sopts{display:flex;flex-wrap:wrap;gap:7px;}
+.sopt{padding:8px 15px;border:1.5px solid #e0d4be;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:#fcfaf6;color:var(--text-mid);user-select:none;transition:all 0.18s;}
+.sopt:active,.sopt.sel{border-color:var(--green);background:var(--green);color:#fff;}
+
+/* PAYMENT */
+.popts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.popt{border:1.5px solid #e0d4be;border-radius:11px;padding:11px 7px;text-align:center;cursor:pointer;background:#fcfaf6;user-select:none;transition:all 0.18s;}
+.popt.sel{border-color:var(--green);background:rgba(26,92,58,0.07);box-shadow:0 0 0 2px rgba(26,92,58,0.16);}
+.picon{font-size:22px;margin-bottom:4px;}
+.pname{font-size:10px;font-weight:600;color:var(--text-mid);line-height:1.3;}
+.pnum-wrap{margin-top:12px;display:none;animation:fadeUp 0.28s ease;}
+.pnum-wrap.vis{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+
+/* QTY */
+.qc{display:flex;align-items:center;gap:14px;}
+.qbtn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--green);background:transparent;color:var(--green);font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.18s;touch-action:manipulation;}
+.qbtn:active{background:var(--green);color:#fff;}
+.qdsp{font-size:21px;font-weight:700;color:var(--green-dark);min-width:26px;text-align:center;}
+
+/* SUBMIT */
+.sbtn{width:100%;padding:14px;background:linear-gradient(135deg,var(--green),var(--green-light));color:#fff;font-size:15px;font-weight:700;border:none;border-radius:11px;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;box-shadow:0 4px 18px rgba(26,92,58,0.32);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;touch-action:manipulation;}
+.sbtn:active{opacity:0.87;}
+.priv{text-align:center;font-size:10px;color:var(--text-light);margin-top:9px;}
+.priv i{margin-right:3px;color:var(--green);}
+
+/* POPUP */
+.popup-ov{position:fixed;inset:0;background:rgba(0,0,0,0.58);z-index:9999;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px);}
+.popup-ov.show{display:flex;animation:ovIn 0.25s ease;}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+.popup-card{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:540px;overflow:hidden;box-shadow:0 -8px 40px rgba(0,0,0,0.22);animation:slideUp 0.33s cubic-bezier(0.34,1.56,0.64,1);max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.phdr{background:linear-gradient(135deg,var(--green-dark),var(--green));padding:22px 18px 16px;text-align:center;}
+.pcheck{font-size:44px;display:block;margin-bottom:8px;animation:bIn 0.5s 0.2s both;}
+@keyframes bIn{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.ptitle{font-size:19px;font-weight:800;color:#fff;font-family:'Noto Serif Bengali',serif;margin-bottom:3px;}
+.psub{color:rgba(255,255,255,0.62);font-size:11px;}
+.pbody{padding:18px 15px 22px;}
+.phi{background:linear-gradient(135deg,#f7f2e8,#ede3cc);border-radius:11px;padding:13px 15px;margin-bottom:12px;border-left:4px solid var(--gold);}
+.phi p{font-size:12px;color:var(--text-mid);line-height:1.8;}
+.phi strong{color:var(--green-dark);}
+.ptrust{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:13px;}
+.ti{text-align:center;padding:9px 5px;background:#f4faf6;border-radius:9px;border:1px solid rgba(26,92,58,0.1);}
+.ti .em{font-size:18px;margin-bottom:3px;}
+.ti p{font-size:9px;color:var(--text-mid);font-weight:600;line-height:1.3;}
+.pwhy{font-size:12px;color:#555;text-align:center;margin-bottom:14px;line-height:1.7;background:#f9f9f9;border-radius:9px;padding:11px 13px;}
+.pclose{width:100%;padding:12px;background:var(--green);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;touch-action:manipulation;}
+.pclose:active{background:var(--green-light);}
+.poid{text-align:center;font-size:10px;color:var(--text-light);margin-top:7px;}
+
+/* WHATSAPP */
+.wafab{position:fixed;bottom:18px;right:14px;z-index:998;display:flex;flex-direction:column;align-items:flex-end;gap:7px;}
+.wa-tip{background:#fff;color:var(--text-dark);font-size:11px;font-weight:600;padding:5px 11px;border-radius:7px;box-shadow:0 2px 12px rgba(0,0,0,0.12);white-space:nowrap;border:1px solid #eee;}
+.wa-btn{width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:24px;color:#fff;box-shadow:0 4px 20px rgba(37,211,102,0.45);animation:wap 2.2s infinite;}
+@keyframes wap{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.45)}50%{box-shadow:0 4px 34px rgba(37,211,102,0.7)}}
+
+/* FOOTER */
+footer{background:var(--green-dark);color:rgba(255,255,255,0.62);text-align:center;padding:22px 16px;font-size:11px;line-height:1.9;}
+footer strong{color:#fff;font-size:13px;}
+footer a{color:var(--gold-light);text-decoration:none;}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(18px);transition:opacity 0.45s ease,transform 0.45s ease;}
+.rev.vis{opacity:1;transform:translateY(0);}
+
+/* DESKTOP */
+@media(min-width:600px){
+  .hero-inner{flex-direction:row;text-align:left;padding:0 20px;}
+  .hero-circle{width:220px;height:220px;}
+  .hero-icon{font-size:90px;}
+  .hero-title{font-size:34px;}
+  .hero-cta{width:auto;}
+  .gallery-grid{grid-template-columns:repeat(4,1fr);}
+  .gallery-item:first-child{grid-column:span 2;aspect-ratio:1;}
+  .size-grid{grid-template-columns:repeat(5,1fr);}
+  .sc:nth-child(4),.sc:nth-child(5){grid-column:auto;}
+  .feat-grid{grid-template-columns:repeat(4,1fr);}
+  .rev-grid{flex-direction:row;}
+  .rcard{flex:1;}
+  .popup-ov{align-items:center;padding:20px;}
+  .popup-card{border-radius:18px;max-height:82vh;}
+  @keyframes slideUp{from{transform:scale(0.82);opacity:0}to{transform:scale(1);opacity:1}}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span><i class="fas fa-truck"></i>সারাদেশে হোম ডেলিভারি</span>
+    <span><i class="fas fa-shield-alt"></i>১০০% অরিজিনাল</span>
+    <span><i class="fas fa-undo"></i>৭ দিন রিটার্ন</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">আল-নূর টুপি হাউস<small>মাদ্রাসা টুপি বিশেষজ্ঞ</small></div>
+  <a class="nav-btn" href="#order"><i class="fas fa-shopping-cart"></i>অর্ডার করুন</a>
+</nav>
+
+<!-- COUNTDOWN -->
+<div class="cdown">
+  <i class="fas fa-fire"></i>
+  বিশেষ ছাড় শেষ হচ্ছে:
+  <span class="cdown-time" id="countdown">00:00:00</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pat"></div>
+  <div class="hero-inner">
+    <div class="hero-circle"><i class="fas fa-mosque hero-icon"></i></div>
+    <div>
+      <div class="hero-badge">✦ বাংলাদেশের সেরা মাদ্রাসা টুপি</div>
+      <h1 class="hero-title">প্রিমিয়াম মানের<br><em>মাদ্রাসা টুপি</em><br>আপনার দোরগোড়ায়</h1>
+      <p class="hero-sub">উন্নত কাপড়ে তৈরি ঐতিহ্যবাহী মাদ্রাসা টুপি।<br>সাইজ ৪৮ থেকে ৫৬ — সব মাপে পাওয়া যায়।</p>
+      <button class="hero-cta" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+        <i class="fas fa-shopping-bag"></i> এখনই অর্ডার করুন
+      </button>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;padding:18px 16px 0;max-width:680px;margin:0 auto;width:100%">
+    <div class="hero-stats">
+      <div class="hstat"><div class="num">৫০০০+</div><div class="lbl">সন্তুষ্ট গ্রাহক</div></div>
+      <div class="hstat"><div class="num">৬৪</div><div class="lbl">জেলায় ডেলিভারি</div></div>
+      <div class="hstat"><div class="num">৯৮%</div><div class="lbl">পজিটিভ রিভিউ</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div id="gallery">
+<div class="sec">
+  <h2 class="sec-title">পণ্যের ছবি</h2>
+  <div class="gline"></div>
+  <p class="sec-sub">আমাদের বিভিন্ন ডিজাইনের টুপির সংগ্রহ দেখুন</p>
+  <div class="gallery-grid">
+    <div class="gallery-item rev"><div class="g-ph"><i class="fas fa-star"></i><span>মেইন ফটো</span></div><div class="g-ov"><p>প্রিমিয়াম সিলক টুপি</p></div></div>
+    <div class="gallery-item rev"><div class="g-ph"><i class="fas fa-leaf"></i><span>স্যাম্পল ০১</span></div><div class="g-ov"><p>সাদা সুতার টুপি</p></div></div>
+    <div class="gallery-item rev"><div class="g-ph"><i class="fas fa-gem"></i><span>স্যাম্পল ০২</span></div><div class="g-ov"><p>কারুকাজ করা টুপি</p></div></div>
+    <div class="gallery-item rev"><div class="g-ph"><i class="fas fa-moon"></i><span>স্যাম্পল ০৩</span></div><div class="g-ov"><p>ঐতিহ্যবাহী টুপি</p></div></div>
+    <div class="gallery-item rev"><div class="g-ph"><i class="fas fa-star-and-crescent"></i><span>স্যাম্পল ০৪</span></div><div class="g-ov"><p>স্পেশাল এডিশন</p></div></div>
+    <div class="gallery-item rev"><div class="g-ph"><i class="fas fa-circle"></i><span>স্যাম্পল ০৫</span></div><div class="g-ov"><p>কটন টুপি</p></div></div>
+    <div class="gallery-item rev"><div class="g-ph"><i class="fas fa-feather"></i><span>স্যাম্পল ০৬</span></div><div class="g-ov"><p>লাইটওয়েট টুপি</p></div></div>
+  </div>
+</div>
+</div>
+
+<!-- SIZE & PRICE -->
+<div id="price">
+<div class="size-bg">
+  <div class="size-inner">
+    <h2 class="sec-title">সাইজ ও মূল্য তালিকা</h2>
+    <div class="gline"></div>
+    <p class="sec-sub">মাথার মাপ অনুযায়ী সাইজ বেছে নিন</p>
+    <div class="size-grid">
+      <div class="sc rev"><div class="sn">৪৮</div><div class="sl">ছোট</div><div class="so">৩৫০৳</div><div class="sp">২৯০৳</div></div>
+      <div class="sc rev"><div class="sn">৫০</div><div class="sl">মিডিয়াম ছোট</div><div class="so">৩৫০৳</div><div class="sp">২৯০৳</div></div>
+      <div class="sc pop rev"><div class="sn">৫২</div><div class="sl">মিডিয়াম</div><div class="so">৩৫০৳</div><div class="sp">২৯০৳</div></div>
+      <div class="sc pop rev"><div class="sn">৫৪</div><div class="sl">মিডিয়াম লার্জ</div><div class="so">৩৮০৳</div><div class="sp">৩১০৳</div></div>
+      <div class="sc rev"><div class="sn">৫৬</div><div class="sl">লার্জ</div><div class="so">৩৮০৳</div><div class="sp">৩১০৳</div></div>
+    </div>
+    <p class="price-note">📦 ঢাকার ভেতরে <strong>৬০৳</strong> | ঢাকার বাইরে <strong>১২০৳</strong><br>🎁 ৩টি+ অর্ডারে <strong>ডেলিভারি সম্পূর্ণ ফ্রি!</strong></p>
+  </div>
+</div>
+</div>
+
+<!-- FEATURES -->
+<div class="feat-wrap">
+  <div class="feat-inner">
+    <h2 class="sec-title">কেন আমাদের বেছে নেবেন?</h2>
+    <div class="gline"></div>
+    <div class="feat-grid">
+      <div class="fbox rev"><div class="ficon"><i class="fas fa-certificate"></i></div><div class="ftitle">১০০% অরিজিনাল</div><div class="fdesc">খাঁটি কাপড়ে তৈরি। নকল পণ্য বিক্রি করা হয় না।</div></div>
+      <div class="fbox rev"><div class="ficon"><i class="fas fa-shipping-fast"></i></div><div class="ftitle">দ্রুত ডেলিভারি</div><div class="fdesc">২৪–৭২ ঘণ্টার মধ্যে আপনার দরজায় পৌঁছে যাবে।</div></div>
+      <div class="fbox rev"><div class="ficon"><i class="fas fa-undo-alt"></i></div><div class="ftitle">রিটার্ন গ্যারান্টি</div><div class="fdesc">৭ দিনের মধ্যে সন্তুষ্ট না হলে ফেরত দিতে পারবেন।</div></div>
+      <div class="fbox rev"><div class="ficon"><i class="fas fa-headset"></i></div><div class="ftitle">২৪/৭ সাপোর্ট</div><div class="fdesc">WhatsApp এ যেকোনো সমস্যায় আমরা পাশে আছি।</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div id="reviews">
+<div class="rev-bg">
+  <div class="rev-inner">
+    <h2 class="sec-title">গ্রাহকদের মতামত</h2>
+    <div class="gline"></div>
+    <p class="sec-sub">আমাদের সন্তুষ্ট গ্রাহকরা কী বলছেন</p>
+    <div class="rev-grid">
+      <div class="rcard rev"><div class="rstars">★★★★★</div><p class="rtext">অসাধারণ মানের টুপি। কাপড় অনেক ভালো, সেলাই মজবুত। দাম অনুযায়ী সত্যিই প্রিমিয়াম পণ্য। আবার অর্ডার করব।</p><div class="rauthor"><div class="ravatar">ম</div><div><div class="rname">মাওলানা আব্দুর রহমান</div><div class="rloc">📍 ঢাকা</div></div></div></div>
+      <div class="rcard rev"><div class="rstars">★★★★★</div><p class="rtext">মাত্র ২ দিনেই চট্টগ্রামে পৌঁছে গেছে। টুপির ফিনিশিং দেখে মুগ্ধ হলাম। পরিবারের সবার জন্য নিয়েছি।</p><div class="rauthor"><div class="ravatar">হ</div><div><div class="rname">হাফেজ মোহাম্মদ আলী</div><div class="rloc">📍 চট্টগ্রাম</div></div></div></div>
+      <div class="rcard rev"><div class="rstars">★★★★★</div><p class="rtext">ক্যাশ অন ডেলিভারিতে নিয়েছিলাম। পণ্য পেয়ে অনেক খুশি। সাইজও একদম পারফেক্ট। ধন্যবাদ!</p><div class="rauthor"><div class="ravatar">ক</div><div><div class="rname">কারী ইউসুফ আহমেদ</div><div class="rloc">📍 সিলেট</div></div></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ORDER FORM -->
+<div id="order">
+<div class="order-sec">
+  <div class="order-inner">
+    <h2 class="sec-title">অর্ডার করুন</h2>
+    <div class="gline"></div>
+    <p class="sec-sub">নিচের ফর্ম পূরণ করুন — আমরা আপনার সাথে যোগাযোগ করব</p>
+    <div class="ocard">
+      <div class="ohdr">
+        <div class="ohdr-title"><i class="fas fa-shopping-bag"></i> অর্ডার ফর্ম</div>
+        <div class="ohdr-sub">সকল তথ্য সঠিকভাবে পূরণ করুন</div>
+      </div>
+      <div class="obody">
+
+        <div class="fg">
+          <label class="fl">আপনার নাম <span class="req">*</span></label>
+          <input type="text" class="fi" id="custName" placeholder="পূর্ণ নাম লিখুন">
+        </div>
+
+        <div class="fg">
+          <label class="fl">মোবাইল নম্বর <span class="req">*</span></label>
+          <input type="tel" class="fi" id="custPhone" placeholder="01XXXXXXXXX" inputmode="numeric">
+        </div>
+
+        <div class="fg">
+          <label class="fl">বিস্তারিত ঠিকানা <span class="req">*</span></label>
+          <input type="text" class="fi" id="custAddress" placeholder="বাড়ি নং, রাস্তা, এলাকার নাম">
+        </div>
+
+        <div class="fg">
+          <label class="fl">জেলা <span class="req">*</span></label>
+          <div class="sw">
+            <input type="text" class="fi" id="districtInput" placeholder="জেলার নাম খুঁজুন..." autocomplete="off" oninput="fDistrict()" onfocus="oDistrict()" onblur="cDistrict()">
+            <i class="fas fa-search si"></i>
+            <div class="dlist" id="dlist"></div>
+          </div>
+        </div>
+
+        <div class="fg">
+          <label class="fl">সাইজ নির্বাচন <span class="req">*</span></label>
+          <div class="sopts">
+            <div class="sopt" onclick="selSize(this,'48')">৪৮</div>
+            <div class="sopt" onclick="selSize(this,'50')">৫০</div>
+            <div class="sopt" onclick="selSize(this,'52')">৫২</div>
+            <div class="sopt" onclick="selSize(this,'54')">৫৪</div>
+            <div class="sopt" onclick="selSize(this,'56')">৫৬</div>
+          </div>
+        </div>
+
+        <div class="fg">
+          <label class="fl">পরিমাণ <span class="req">*</span></label>
+          <div class="qc">
+            <button class="qbtn" onclick="chQty(-1)">−</button>
+            <span class="qdsp" id="qdsp">১</span>
+            <button class="qbtn" onclick="chQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="fg">
+          <label class="fl">পেমেন্ট পদ্ধতি <span class="req">*</span></label>
+          <div class="popts">
+            <div class="popt" onclick="selPay(this,'cod')"><div class="picon">💵</div><div class="pname">ক্যাশ অন<br>ডেলিভারি</div></div>
+            <div class="popt" onclick="selPay(this,'bkash')"><div class="picon">📱</div><div class="pname">বিকাশ</div></div>
+            <div class="popt" onclick="selPay(this,'nagad')"><div class="picon">🌙</div><div class="pname">নগদ</div></div>
+          </div>
+        </div>
+
+        <div class="pnum-wrap" id="pnumWrap">
+          <div class="fg" style="margin-bottom:0">
+            <label class="fl" id="pnumLbl">যে নম্বর থেকে সেন্ড মানি করেছেন <span class="req">*</span></label>
+            <input type="tel" class="fi" id="pnum" placeholder="01XXXXXXXXX" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="fg" style="margin-top:12px">
+          <label class="fl">বিশেষ নোট <span style="color:var(--text-light);font-weight:400">(ঐচ্ছিক)</span></label>
+          <input type="text" class="fi" id="custNote" placeholder="কোনো বিশেষ নির্দেশনা থাকলে লিখুন">
+        </div>
+
+        <button class="sbtn" onclick="doOrder()">
+          <i class="fas fa-check-circle"></i> অর্ডার নিশ্চিত করুন
+        </button>
+        <p class="priv"><i class="fas fa-lock"></i>আপনার তথ্য সম্পূর্ণ নিরাপদ ও গোপনীয়</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>আল-নূর টুপি হাউস</strong><br>
+  বাংলাদেশী মাদ্রাসা টুপির বিশ্বস্ত প্রতিষ্ঠান<br>
+  <a href="https://wa.me/8801705084530"><i class="fab fa-whatsapp"></i> 01705-084530</a><br>
+  সকাল ৯টা — রাত ১০টা (শুক্রবার ছাড়া সবদিন)<br><br>
+  © 2024 আল-নূর টুপি হাউস। সর্বস্বত্ব সংরক্ষিত।
+</footer>
+
+<!-- WHATSAPP FAB -->
+<div class="wafab">
+  <div class="wa-tip">সরাসরি কথা বলুন</div>
+  <a href="https://wa.me/8801705084530" target="_blank" class="wa-btn"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<!-- POPUP -->
+<div class="popup-ov" id="popup">
+  <div class="popup-card">
+    <div class="phdr">
+      <span class="pcheck">✅</span>
+      <div class="ptitle">অর্ডার সফলভাবে হয়েছে!</div>
+      <div class="psub">আল্লাহর রহমতে আপনার অর্ডার গ্রহণ হয়েছে</div>
+    </div>
+    <div class="pbody">
+      <div class="phi">
+        <p>✦ শীঘ্রই আপনার নম্বরে <strong>কনফার্মেশন কল</strong> দেওয়া হবে।<br>
+        ✦ পণ্য <strong>২৪–৭২ ঘণ্টার মধ্যে</strong> পৌঁছে যাবে।<br>
+        ✦ ডেলিভারির আগে <strong>ট্র্যাকিং নম্বর</strong> পাবেন।</p>
+      </div>
+      <div class="ptrust">
+        <div class="ti"><div class="em">🔒</div><p>নিরাপদ পেমেন্ট</p></div>
+        <div class="ti"><div class="em">📦</div><p>সুরক্ষিত প্যাকেজিং</p></div>
+        <div class="ti"><div class="em">⭐</div><p>৯৮% সন্তুষ্টি</p></div>
+      </div>
+      <div class="pwhy">
+        <strong>কেন আমাদের বেছে নেবেন?</strong><br>
+        আমরা ৫ বছর ধরে ৫০০০+ পরিবারকে সেবা দিচ্ছি।<br>
+        প্রতিটি পণ্য হাতে পরীক্ষা করে পাঠানো হয়।<br>
+        <em>আপনার বিশ্বাসই আমাদের সম্পদ।</em>
+      </div>
+      <button class="pclose" onclick="closePopup()"><i class="fas fa-check"></i> ধন্যবাদ, ঠিক আছে</button>
+      <div class="poid" id="poid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const dists=['ঢাকা','চট্টগ্রাম','সিলেট','রাজশাহী','খুলনা','বরিশাল','রংপুর','ময়মনসিংহ','কুমিল্লা','ফেনী','ব্রাহ্মণবাড়িয়া','চাঁদপুর','লক্ষ্মীপুর','নোয়াখালী','কক্সবাজার','বান্দরবান','রাঙ্গামাটি','খাগড়াছড়ি','মৌলভীবাজার','হবিগঞ্জ','সুনামগঞ্জ','নারায়ণগঞ্জ','মুন্সিগঞ্জ','মানিকগঞ্জ','গাজীপুর','নরসিংদী','কিশোরগঞ্জ','টাঙ্গাইল','জামালপুর','শেরপুর','নেত্রকোণা','গোপালগঞ্জ','ফরিদপুর','মাদারীপুর','রাজবাড়ী','শরীয়তপুর','নড়াইল','যশোর','সাতক্ষীরা','মেহেরপুর','চুয়াডাঙ্গা','কুষ্টিয়া','ঝিনাইদহ','মাগুরা','বাগেরহাট','পিরোজপুর','ঝালকাঠি','বরগুনা','পটুয়াখালী','ভোলা','পাবনা','সিরাজগঞ্জ','বগুড়া','জয়পুরহাট','নওগাঁ','নাটোর','চাঁপাইনবাবগঞ্জ','গাইবান্ধা','কুড়িগ্রাম','লালমনিরহাট','নীলফামারী','দিনাজপুর','ঠাকুরগাঁও','পঞ্চগড়'];
+let selSz='',selPy='',qty=1;
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+
+function rdDist(list){document.getElementById('dlist').innerHTML=list.map(d=>`<div class="di" onmousedown="pickD('${d}')" ontouchstart="pickD('${d}')">${d}</div>`).join('');}
+function fDistrict(){const q=document.getElementById('districtInput').value;rdDist(dists.filter(d=>d.includes(q)));document.getElementById('dlist').classList.add('open');}
+function oDistrict(){rdDist(dists);document.getElementById('dlist').classList.add('open');}
+function cDistrict(){setTimeout(()=>document.getElementById('dlist').classList.remove('open'),260);}
+function pickD(n){document.getElementById('districtInput').value=n;document.getElementById('dlist').classList.remove('open');}
+
+function selSize(el,s){document.querySelectorAll('.sopt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');selSz=s;}
+function selPay(el,m){document.querySelectorAll('.popt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');selPy=m;const w=document.getElementById('pnumWrap'),l=document.getElementById('pnumLbl');if(m==='bkash'){w.classList.add('vis');l.innerHTML='যে বিকাশ নম্বর থেকে সেন্ড মানি করেছেন <span class="req">*</span>';}else if(m==='nagad'){w.classList.add('vis');l.innerHTML='যে নগদ নম্বর থেকে সেন্ড মানি করেছেন <span class="req">*</span>';}else{w.classList.remove('vis');}}
+function chQty(d){qty=Math.max(1,Math.min(20,qty+d));document.getElementById('qdsp').textContent=bn(qty);}
+
+function doOrder(){
+  const nm=document.getElementById('custName').value.trim();
+  const ph=document.getElementById('custPhone').value.trim();
+  const ad=document.getElementById('custAddress').value.trim();
+  const dt=document.getElementById('districtInput').value.trim();
+  if(!nm||!ph||!ad||!dt||!selSz||!selPy){alert('⚠️ সকল তারকা (*) চিহ্নিত তথ্য পূরণ করুন।');return;}
+  if((selPy==='bkash'||selPy==='nagad')&&!document.getElementById('pnum').value.trim()){alert('⚠️ পেমেন্ট নম্বর দিন।');return;}
+  const id='ANH-'+Date.now().toString().slice(-6);
+
+  // ===== GOOGLE SHEET =====
+  const SHEET_URL = 'আপনার Apps Script URL';
+  const pnum = document.getElementById('pnum').value.trim();
+  const payLabel = selPy==='bkash' ? 'বিকাশ' : selPy==='nagad' ? 'নগদ' : 'ক্যাশ অন ডেলিভারি';
+  const sheetData = {
+    date: new Date().toLocaleString('bn-BD'),
+    productName: 'মাদ্রাসা টুপি',
+    sheetName: 'মাদ্রাসা_টুপি',
+    source: 'topi-landing.html',
+    name: nm,
+    phone: ph,
+    district: dt,
+    address: ad,
+    size: selSz || '',
+    quantity: qty,
+    delivery: payLabel + (pnum ? ' | নম্বর: '+pnum : ''),
+    total: ''
+  };
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(sheetData)
+  }).then(()=>console.log('✅ Sheet-এ সেভ')).catch(err=>console.error('❌',err));
+  // ===== শেষ =====
+
+  document.getElementById('poid').textContent='অর্ডার আইডি: '+id;
+  document.getElementById('popup').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closePopup(){document.getElementById('popup').classList.remove('show');document.body.style.overflow='';}
+
+// Countdown
+(function(){
+  let end;
+  try{const s=sessionStorage.getItem('cdEnd');end=(s&&+s>Date.now())?+s:Date.now()+86399000;sessionStorage.setItem('cdEnd',end);}catch(e){end=Date.now()+86399000;}
+  setInterval(()=>{const d=Math.max(0,end-Date.now());const h=String(Math.floor(d/3600000)).padStart(2,'0');const m=String(Math.floor((d%3600000)/60000)).padStart(2,'0');const s=String(Math.floor((d%60000)/1000)).padStart(2,'0');document.getElementById('countdown').textContent=`${h}:${m}:${s}`;},1000);
+})();
+
+// Scroll reveal
+const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.07});
+document.querySelectorAll('.rev').forEach(el=>ob.observe(el));
+
+</script>
+</body>
+</html>
